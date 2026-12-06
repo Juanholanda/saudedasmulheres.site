@@ -1,0 +1,37 @@
+# Certificados e chaves: NUNCA versionar
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+
+# Segredos e configuração local
+.env
+.env.*
+config.yaml
+
+# Dados de clientes (CNPJ/CPF de tomadores, pacientes, contatos)
+clientes/*.yaml
+!clientes/exemplo.yaml
+pedidos/*.json
+!pedidos/exemplo.json
+historicos/
+
+# Notas emitidas e registro local
+saida/
+registro/
+*.xml
+!schemas/**/*.xml
+*.pdf
+*.lock
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+dist/

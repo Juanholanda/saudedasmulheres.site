@@ -1,0 +1,9 @@
+{
+  "competencia": "2026-12-06",
+  "notas": [
+    {"ref": "a1", "tomador": "cliente-a"},
+    {"ref": "a2", "tomador": "cliente-a", "valor": "1.234,56", "descricao": "SERVIÇO AVULSO DE TESTE."},
+    {"ref": "pf1", "tomador": {"cpf": "529.982.247-25", "nome": "FULANO DE TAL"}, "valor": 300,
+     "descricao": "Atendimento ao paciente FULANO DE TAL, CPF 529.982.247-25."}
+  ]
+}

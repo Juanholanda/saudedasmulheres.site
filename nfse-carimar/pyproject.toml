@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carimar-nfse"
+version = "0.1.0"
+description = "Emissão de NFS-e Nacional (API Sefin Nacional) para clientes da Carimar"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "certifi",
+  "lxml>=5.0",
+  "cryptography>=42",
+  "PyYAML>=6.0",
+  "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "signxml>=4"]
+
+[project.scripts]
+nfse = "nfse_carimar.cli:main"
+
+[tool.setuptools]
+packages = ["nfse_carimar"]
+
+[tool.setuptools.package-data]
+nfse_carimar = ["recursos/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

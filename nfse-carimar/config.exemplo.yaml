@@ -1,0 +1,28 @@
+# Copie para config.yaml (que não é versionado) e ajuste.
+certificado:
+  # Caminho do .pfx da Carimar, FORA da pasta do projeto.
+  # Também pode vir da variável de ambiente CARIMAR_PFX_CAMINHO.
+  caminho_pfx: "C:/Users/SEU_USUARIO/Certificados/carimar.pfx"
+  # A senha vem SÓ desta variável de ambiente:
+  variavel_senha: CARIMAR_PFX_SENHA
+
+pastas:
+  clientes: clientes          # um YAML por cliente
+  saida: saida                # saida/<cliente>/<AAAA-MM>/NFSe_<numero>_<tomador>.pdf|.xml
+  registro: registro/notas.json
+
+ambiente_padrao: homologacao   # produção só com --ambiente producao explícito
+ver_aplic: CarimarNFSe0.1
+
+# Os endereços abaixo já são o padrão; só descomente para sobrescrever.
+# ambientes:
+#   homologacao:
+#     tp_amb: 2
+#     sefin: https://sefin.producaorestrita.nfse.gov.br/SefinNacional
+#     adn: https://adn.producaorestrita.nfse.gov.br
+#     leiaute: producao_restrita
+#   producao:
+#     tp_amb: 1
+#     sefin: https://sefin.nfse.gov.br/SefinNacional
+#     adn: https://adn.nfse.gov.br
+#     leiaute: producao

@@ -1,0 +1,50 @@
+# Modelo de cliente. Copie para clientes/<id>.yaml (o id precisa ser igual ao nome do arquivo).
+# Os YAMLs reais NÃO são versionados (.gitignore), pois têm dados de tomadores.
+id: exemplo
+nome: EMPRESA EXEMPLO LTDA
+confirmado: false            # mude para true só depois de conferir tudo; produção exige true
+
+prestador:
+  cnpj: "11.222.333/0001-81"
+  im: "12345601"             # inscrição municipal; omita se o CNPJ não tiver cadastro no CNC (regras E0116/E0120)
+  municipio_ibge: "1302603"  # Manaus/AM
+  regime:
+    op_simp_nac: 3           # 1 não optante | 2 MEI | 3 ME/EPP
+    reg_ap_trib_sn: 1        # só para ME/EPP: 1 federais e municipal pelo SN | 2 | 3
+    reg_esp_trib: 0          # 0 nenhum
+
+dps:
+  serie: "1"                 # 1 a 49999 = faixa de aplicativo próprio (Anexo I, campo serie)
+
+servico:
+  c_trib_nac: "171401"       # código de tributação nacional (6 dígitos, sem pontos)
+  c_trib_mun: "100"          # complementar municipal (3 dígitos), opcional
+  c_nbs: null                # NBS (9 dígitos); obrigatório se houver grupo IBS/CBS (E0322)
+  local_prestacao_ibge: "1302603"
+  descricao_modelo: "PRESTAÇÃO DE SERVIÇO - VENCIMENTO {vencimento}."
+
+tributacao:
+  trib_issqn: 1              # 1 tributável | 2 imunidade | 3 exportação | 4 não incidência
+  tp_ret_issqn: 1            # 1 não retido | 2 retido pelo tomador | 3 retido pelo intermediário
+  p_aliq: 2.00               # alíquota do ISS (%); veja regras E0617-E0641 sobre quando informar
+  tot_trib:
+    p_tot_trib_sn: 4.50      # Simples: percentual aproximado. Não optante: use p_fed/p_est/p_mun
+  # pis_cofins: {cst: "01", p_aliq_pis: 0.65, p_aliq_cofins: 3.00, tp_ret: 0}
+  # ibscbs: {c_ind_op: "100301", cst: "000", c_class_trib: "000001"}
+
+tomadores:
+  cliente-a:
+    cnpj: "11.444.777/0001-61"
+    nome: CLIENTE A LTDA
+    nome_arquivo: CLIENTE A          # usado em NFSe_<numero>_<tomador>.pdf
+    valor_padrao: 1000.00
+    vencimento: {dia: 20, meses_apos_emissao: 1}
+
+whatsapp:
+  contato: "Nome do contato"
+  numero: "+5592900000000"
+
+duplicidade:
+  janela_dias: 45                    # mesmo tomador + mesmo valor dentro de N dias = risco
+  mesma_competencia: true            # mesmo tomador + valor + mês de competência = risco
+  mesmo_valor_qualquer_tomador: false
